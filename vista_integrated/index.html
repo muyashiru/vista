@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VISTA Integrated Management System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D32F2F",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        sidebar: "#D32F2F",
+                        "sidebar-hover": "#B71C1C",
+                        surface: {
+                            light: "#FFFFFF",
+                            dark: "#1F2937"
+                        },
+                        text: {
+                            light: "#111827",
+                            dark: "#F9FAFB",
+                            muted: {
+                                light: "#6B7280",
+                                dark: "#9CA3AF"
+                            }
+                        },
+                        border: {
+                            light: "#E5E7EB",
+                            dark: "#374151"
+                        }
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.375rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark antialiased h-screen flex overflow-hidden">
+    <!-- Sidebar from Internal Audit -->
+    <aside class="w-64 bg-sidebar flex flex-col shadow-xl flex-shrink-0">
+        <div class="h-16 flex items-center px-6 border-b border-gray-200 bg-white">
+            <img src="logo_chitose.png" alt="Chitose Logo" class="h-12 w-auto">
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a onclick="showPage('dashboard')" class="nav-link flex items-center px-6 py-3 text-white bg-sidebar-hover border-l-4 border-white cursor-pointer" href="#">
+                        <span class="material-icons mr-3 text-[20px]">dashboard</span>
+                        <span class="font-medium text-sm">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="showPage('documents')" class="nav-link flex items-center px-6 py-3 text-red-100 hover:text-white hover:bg-sidebar-hover transition-colors cursor-pointer" href="#">
+                        <span class="material-icons mr-3 text-[20px]">description</span>
+                        <span class="font-medium text-sm">Document Control</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="showPage('audit')" class="nav-link flex items-center px-6 py-3 text-red-100 hover:text-white hover:bg-sidebar-hover transition-colors cursor-pointer" href="#">
+                        <span class="material-icons mr-3 text-[20px]">assignment_turned_in</span>
+                        <span class="font-medium text-sm">Internal Audit</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center px-6 py-3 text-red-100 hover:text-white hover:bg-sidebar-hover transition-colors" href="#">
+                        <span class="material-icons mr-3 text-[20px]">build</span>
+                        <span class="font-medium text-sm">Corrective Action</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center px-6 py-3 text-red-100 hover:text-white hover:bg-sidebar-hover transition-colors" href="#">
+                        <span class="material-icons mr-3 text-[20px]">group</span>
+                        <span class="font-medium text-sm">Management Review</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-sidebar-hover">
+            <a class="flex items-center text-red-100 hover:text-white transition-colors" href="#">
+                <span class="material-icons mr-3 text-[20px]">settings</span>
+                <span class="font-medium text-sm">Settings</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark flex items-center justify-between px-6 flex-shrink-0 shadow-sm">
+            <div class="flex items-center text-sm">
+                <span class="text-text-muted-light dark:text-text-muted-dark hover:text-primary cursor-pointer">Modules</span>
+                <span class="material-icons text-text-muted-light dark:text-text-muted-dark text-[16px] mx-2">chevron_right</span>
+                <span id="breadcrumb" class="font-semibold text-text-light dark:text-text-dark">Dashboard</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative hidden md:block">
+                    <span class="material-icons absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark text-[18px]">search</span>
+                    <input class="pl-10 pr-4 py-2 w-64 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white transition-shadow" placeholder="Search VISTA..." type="text"/>
+                </div>
+                <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors relative">
+                    <span class="material-icons text-[24px]">notifications_none</span>
+                    <span class="absolute top-0 right-0 h-2 w-2 bg-primary rounded-full"></span>
+                </button>
+                <div class="flex items-center cursor-pointer">
+                    <img alt="User Profile" class="h-8 w-8 rounded-full border border-border-light dark:border-border-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgx0TIH-ec-UBv0w3R0BdXatydXP1he6GIJPtzMFzgCdjtitSRDldqRGskz9SpLcxmVt3zidSeaGW4pTfChEbWphoXkQh6UUNVNDsdq0sHtxTNGsG7fVpn44AW13hERJqS4MdQncwgNwenVlSqo_d8t10_SV-YmTBxvL3SVv-ZeRGZZR0WyVmAFp_LHRP1EHipOISRL1bnNtwL3gbOVetIfM7WzLO5c-jJEdBwbXyvaBnifnfTf8KG_fnxixo4fzrsvaXI6K_eAiI"/>
+                    <span class="ml-2 text-sm font-medium hidden sm:block">Admin User</span>
+                    <span class="material-icons text-text-muted-light dark:text-text-muted-dark text-[18px] ml-1">arrow_drop_down</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content active">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h1 class="text-2xl font-bold mb-1">Welcome back, Admin!</h1>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Here's what's happening in VISTA today.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center gap-2">
+                            <span class="material-icons text-sm">download</span> Export Report
+                        </button>
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-[#B71C1C] transition-colors flex items-center gap-2">
+                            <span class="material-icons text-sm">add</span> New Document
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Documents - Blue -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-6 rounded-xl shadow-lg hover:shadow-xl border border-blue-200 dark:border-blue-700 flex items-center gap-4 transition-all duration-300 hover:scale-105">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <span class="material-icons text-3xl">description</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-blue-700 dark:text-blue-300 font-semibold">Total Documents</p>
+                            <h3 class="text-3xl font-bold mt-1 text-blue-900 dark:text-blue-100">1,284</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Audits - Purple -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 p-6 rounded-xl shadow-lg hover:shadow-xl border border-purple-200 dark:border-purple-700 flex items-center gap-4 transition-all duration-300 hover:scale-105">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <span class="material-icons text-3xl">fact_check</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-purple-700 dark:text-purple-300 font-semibold">Active Audits</p>
+                            <h3 class="text-3xl font-bold mt-1 text-purple-900 dark:text-purple-100">12</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Open Findings - Orange -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 p-6 rounded-xl shadow-lg hover:shadow-xl border border-orange-200 dark:border-orange-700 flex items-center gap-4 transition-all duration-300 hover:scale-105">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <span class="material-icons text-3xl">error_outline</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-orange-700 dark:text-orange-300 font-semibold">Open Findings</p>
+                            <h3 class="text-3xl font-bold mt-1 text-orange-900 dark:text-orange-100">34</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Compliance Score - Green -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 p-6 rounded-xl shadow-lg hover:shadow-xl border border-green-200 dark:border-green-700 flex items-center gap-4 transition-all duration-300 hover:scale-105">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <span class="material-icons text-3xl">verified</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-green-700 dark:text-green-300 font-semibold">Compliance Score</p>
+                            <h3 class="text-3xl font-bold mt-1 text-green-900 dark:text-green-100">92%</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Compliance per Department - Bar Chart -->
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Compliance per Department</h3>
+                            <div class="flex gap-4 h-72">
+                                <!-- Y-axis -->
+                                <div class="flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400 font-medium py-2">
+                                    <span>100%</span>
+                                    <span>50%</span>
+                                    <span>0%</span>
+                                </div>
+                                
+                                <!-- Chart area -->
+                                <div class="flex-1 relative">
+                                    <!-- Grid lines -->
+                                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                                        <div class="h-px bg-gray-200 dark:bg-gray-700"></div>
+                                        <div class="h-px bg-gray-200 dark:bg-gray-700"></div>
+                                        <div class="h-px bg-gray-300 dark:bg-gray-600"></div>
+                                    </div>
+                                    
+                                    <!-- Bars -->
+                                    <div class="flex items-end justify-around gap-2 h-full pt-4 pb-10">
+                                        <!-- HR -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 187px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">85%</div>
+                                                        <div class="text-gray-300">45/53 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 15</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-green-500 hover:bg-green-600 rounded-t cursor-pointer transition-colors" style="height: 138px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 63%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">HR</span>
+                                        </div>
+                                        
+                                        <!-- IT -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 202px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">92%</div>
+                                                        <div class="text-gray-300">58/63 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 20</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-green-500 hover:bg-green-600 rounded-t cursor-pointer transition-colors" style="height: 114px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 52%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">IT</span>
+                                        </div>
+                                        
+                                        <!-- Finance -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 171px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">78%</div>
+                                                        <div class="text-gray-300">39/50 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Sep 28</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-orange-500 hover:bg-orange-600 rounded-t cursor-pointer transition-colors" style="height: 86px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 39%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Finance</span>
+                                        </div>
+                                        
+                                        <!-- Operations -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 209px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">95%</div>
+                                                        <div class="text-gray-300">76/80 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 24</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-green-500 hover:bg-green-600 rounded-t cursor-pointer transition-colors" style="height: 112px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 51%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Operations</span>
+                                        </div>
+                                        
+                                        <!-- Sales -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 194px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">88%</div>
+                                                        <div class="text-gray-300">35/40 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 10</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-green-500 hover:bg-green-600 rounded-t cursor-pointer transition-colors" style="height: 97px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 44%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Sales</span>
+                                        </div>
+                                        
+                                        <!-- Production -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 200px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">91%</div>
+                                                        <div class="text-gray-300">91/100 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 18</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-800 hover:bg-blue-900 rounded-t cursor-pointer transition-colors" style="height: 121px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 55%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Production</span>
+                                        </div>
+                                        
+                                        <!-- QC -->
+                                        <div class="flex flex-col items-center gap-2 flex-1">
+                                            <div class="flex gap-1 items-end h-full w-full justify-center">
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-500 hover:bg-blue-600 rounded-t cursor-pointer transition-colors" style="height: 211px;"></div>
+                                                    <div class="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1.5 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        <div class="font-bold">96%</div>
+                                                        <div class="text-gray-300">67/70 docs</div>
+                                                        <div class="text-gray-400 text-[10px]">Oct 26</div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative group">
+                                                    <div class="w-8 bg-blue-800 hover:bg-blue-900 rounded-t cursor-pointer transition-colors" style="height: 117px;"></div>
+                                                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                                        Target: 53%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300">QC</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Legend -->
+                            <div class="mt-6 pt-4 border-t dark:border-gray-700 flex justify-center gap-6 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-4 h-4 bg-blue-500 rounded"></div>
+                                    <span class="text-gray-600 dark:text-gray-400">Current Compliance</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-4 h-4 bg-gradient-to-r from-green-500 via-orange-500 to-blue-800 rounded"></div>
+                                    <span class="text-gray-600 dark:text-gray-400">Target</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Documents Table -->
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Recent Documents</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm">
+                                    <thead>
+                                        <tr class="text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+                                            <th class="pb-3 font-medium">Document Name</th>
+                                            <th class="pb-3 font-medium">Department</th>
+                                            <th class="pb-3 font-medium">Status</th>
+                                            <th class="pb-3 font-medium">Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y dark:divide-gray-700">
+                                        <tr>
+                                            <td class="py-4 font-medium">Q3 Quality Policy Update</td>
+                                            <td class="py-4 text-gray-500">Management</td>
+                                            <td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 rounded-full">Approved</span></td>
+                                            <td class="py-4 text-gray-500">Oct 24, 2023</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 font-medium">Safety Guidelines 2024</td>
+                                            <td class="py-4 text-gray-500">HR</td>
+                                            <td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full">Pending Review</span></td>
+                                            <td class="py-4 text-gray-500">Oct 22, 2023</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 font-medium">IT Security Protocol</td>
+                                            <td class="py-4 text-gray-500">IT</td>
+                                            <td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 rounded-full">Approved</span></td>
+                                            <td class="py-4 text-gray-500">Oct 20, 2023</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Finding Summary -->
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <h3 class="text-lg font-semibold mb-4 border-b dark:border-gray-700 pb-3">Finding Summary</h3>
+                            <div class="flex items-center justify-center py-2">
+                                <div class="relative w-40 h-40">
+                                    <canvas id="findingSummaryChart"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <div class="text-center">
+                                            <span class="block text-2xl font-bold">34</span>
+                                            <span class="text-xs text-gray-500">Total</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 space-y-3">
+                                <div class="flex justify-between items-center text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full" style="background-color: #D32F2F;"></span>
+                                        <span class="text-gray-600 dark:text-gray-300">Major Non-Conformity</span>
+                                    </div>
+                                    <span class="font-medium">12</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full" style="background-color: #FFC107;"></span>
+                                        <span class="text-gray-600 dark:text-gray-300">Minor Non-Conformity</span>
+                                    </div>
+                                    <span class="font-medium">15</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                                        <span class="text-gray-600 dark:text-gray-300">Observation</span>
+                                    </div>
+                                    <span class="font-medium">7</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activities -->
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Recent Activities</h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="material-icons text-sm">edit</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">Document updated</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Sarah updated 'Quality Manual v2'</p>
+                                        <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="material-icons text-sm">check_circle</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">Audit Completed</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Internal Audit Q3 finalized.</p>
+                                        <p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="material-icons text-sm">warning</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">New Finding Logged</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Finding #1042 reported in Production.</p>
+                                        <p class="text-xs text-gray-400 mt-1">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-6 py-2 text-sm text-primary font-medium border border-primary rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                                View All Activities
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Page -->
+            <div id="documents-page" class="page-content">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0 mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Document Management</h2>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Manage and organize all your documents</p>
+                    </div>
+                    <button class="bg-primary hover:bg-[#B71C1C] text-white px-4 py-2 rounded-md font-medium shadow-sm transition-colors flex items-center self-start sm:self-auto">
+                        <span class="material-icons mr-2 text-sm">add</span>
+                        Request Document
+                    </button>
+                </div>
+
+                <!-- Document Categories -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">business_center</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">142</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Bisnis Proses</h3>
+                            <p class="text-sm opacity-80 mt-1">Core business processes</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">business_center</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">verified</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">89</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Prosedur Mutu</h3>
+                            <p class="text-sm opacity-80 mt-1">Quality procedures</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">verified</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">health_and_safety</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">56</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Prosedur K3</h3>
+                            <p class="text-sm opacity-80 mt-1">Safety protocols</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">health_and_safety</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-400 to-amber-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">workspace_premium</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">24</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Sertifikat</h3>
+                            <p class="text-sm opacity-80 mt-1">Official certifications</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">workspace_premium</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-500 to-orange-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">fact_check</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">312</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Formulir Mutu</h3>
+                            <p class="text-sm opacity-80 mt-1">Quality forms</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">fact_check</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-fuchsia-500 to-purple-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">assignment_turned_in</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">187</span>
+                            </div>
+                            <h3 class="text-lg font-bold">Formulir K3</h3>
+                            <p class="text-sm opacity-80 mt-1">Safety forms</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">assignment_turned_in</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-rose-400 to-red-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group sm:col-span-2 lg:col-span-1 xl:col-span-2">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">engineering</span>
+                                <span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">45</span>
+                            </div>
+                            <h3 class="text-lg font-bold">ISO Teknis</h3>
+                            <p class="text-sm opacity-80 mt-1">Technical ISO standards</p>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons" style="font-size: 8rem;">engineering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Documents Table -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between space-y-4 sm:space-y-0">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center">
+                            <span class="material-icons text-gray-400 mr-2">history</span>
+                            Recent Documents
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                    <span class="material-icons text-gray-400 text-sm">filter_list</span>
+                                </span>
+                                <select class="pl-9 pr-8 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+                                    <option>All Categories</option>
+                                    <option>Bisnis Proses</option>
+                                    <option>Prosedur Mutu</option>
+                                </select>
+                            </div>
+                            <button class="p-1.5 border border-gray-300 dark:border-gray-600 rounded-md text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <span class="material-icons text-sm">more_vert</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                                    <th class="px-6 py-3 font-medium">Document Title</th>
+                                    <th class="px-6 py-3 font-medium">Category</th>
+                                    <th class="px-6 py-3 font-medium">Version</th>
+                                    <th class="px-6 py-3 font-medium">Date Modified</th>
+                                    <th class="px-6 py-3 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                        <span class="material-icons text-blue-500 mr-2 text-lg">description</span>
+                                        SOP-HR-001 Onboarding Process
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
+                                            Bisnis Proses
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">v2.1</td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 24, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+                                        <button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                        <span class="material-icons text-rose-500 mr-2 text-lg">verified</span>
+                                        QA-MANUAL-2023
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300">
+                                            Prosedur Mutu
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">v1.0</td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 22, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+                                        <button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                        <span class="material-icons text-cyan-500 mr-2 text-lg">health_and_safety</span>
+                                        HSE-INCIDENT-REPORT-FORM
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                            Prosedur K3
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">v3.4</td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 15, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+                                        <button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                        <span class="material-icons text-amber-500 mr-2 text-lg">workspace_premium</span>
+                                        ISO-9001-2015-CERTIFICATE
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300">
+                                            Sertifikat
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">v1.0</td>
+                                    <td class="px-6 py-4 text-gray-500 dark:text-gray-400">Sep 30, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+                                        <button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/30 text-center">
+                        <a class="text-sm font-medium text-primary hover:text-[#B71C1C] transition-colors" href="#">View all documents →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Page (Placeholder) -->
+            <!-- Internal Audit Page -->
+            <div id="audit-page" class="page-content">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
+                    <div>
+                        <h1 class="text-2xl font-bold text-text-light dark:text-text-dark">Internal Audit List</h1>
+                        <p class="text-sm text-text-muted-light dark:text-text-muted-dark mt-1">Manage and track all internal audit activities.</p>
+                    </div>
+                    <button class="bg-primary hover:bg-[#B71C1C] text-white px-4 py-2 rounded-md font-medium text-sm flex items-center transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-background-dark">
+                        <span class="material-icons mr-2 text-[18px]">add</span>
+                        Create New Audit
+                    </button>
+                </div>
+                
+                <div class="bg-surface-light dark:bg-surface-dark rounded-lg border border-border-light dark:border-border-dark p-4 mb-6 shadow-sm">
+                    <div class="flex flex-col lg:flex-row gap-4">
+                        <div class="relative flex-1 md:hidden">
+                            <span class="material-icons absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark text-[18px]">search</span>
+                            <input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary dark:text-white" placeholder="Search..." type="text"/>
+                        </div>
+                        <div class="flex-1 min-w-[200px]">
+                            <label class="block text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Department</label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded-md pl-3 pr-10 py-2 focus:outline-none focus:ring-1 focus:ring-primary">
+                                    <option>All Departments</option>
+                                    <option>Production</option>
+                                    <option>Quality Assurance</option>
+                                    <option>Human Resources</option>
+                                    <option>Finance</option>
+                                </select>
+                                <span class="material-icons absolute right-2 top-1/2 transform -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark pointer-events-none text-[18px]">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-[200px]">
+                            <label class="block text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Status</label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded-md pl-3 pr-10 py-2 focus:outline-none focus:ring-1 focus:ring-primary">
+                                    <option>All Statuses</option>
+                                    <option>Conform</option>
+                                    <option>Minor Non-Conformity</option>
+                                    <option>Major Non-Conformity</option>
+                                    <option>On Going</option>
+                                </select>
+                                <span class="material-icons absolute right-2 top-1/2 transform -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark pointer-events-none text-[18px]">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-[250px]">
+                            <label class="block text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Date Range</label>
+                            <div class="flex items-center space-x-2">
+                                <input class="flex-1 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary" type="date"/>
+                                <span class="text-text-muted-light dark:text-text-muted-dark text-sm">to</span>
+                                <input class="flex-1 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary" type="date"/>
+                            </div>
+                        </div>
+                        <div class="flex items-end justify-end space-x-2 mt-4 lg:mt-0">
+                            <button class="px-4 py-2 border border-border-light dark:border-border-dark rounded-md text-sm font-medium text-text-light dark:text-text-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 dark:focus:ring-offset-surface-dark">
+                                Clear
+                            </button>
+                            <button class="px-4 py-2 bg-surface-light dark:bg-surface-dark border border-primary text-primary rounded-md text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 dark:focus:ring-offset-surface-dark">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-surface-light dark:bg-surface-dark rounded-lg border border-border-light dark:border-border-dark shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-border-light dark:divide-border-dark">
+                            <thead class="bg-background-light dark:bg-background-dark/50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Audit ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Department</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Lead Auditor</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Status</th>
+                                    <th class="px-6 py-3 text-right text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider" scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-surface-light dark:bg-surface-dark divide-y divide-border-light dark:divide-border-dark">
+                                <tr class="hover:bg-background-light dark:hover:bg-background-dark/30 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">IA-2023-041</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Production Line A</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Oct 24, 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-6 w-6 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-800 dark:text-blue-200 text-xs font-bold mr-2">JD</div>
+                                            <span class="text-sm text-text-muted-light dark:text-text-muted-dark">John Doe</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Conform</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors" title="View Details">
+                                                <span class="material-icons text-[20px]">visibility</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Edit">
+                                                <span class="material-icons text-[20px]">edit</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-gray-900 dark:hover:text-gray-100 transition-colors" title="Download Report">
+                                                <span class="material-icons text-[20px]">download</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background-light dark:hover:bg-background-dark/30 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">IA-2023-040</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Quality Control</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Oct 18, 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-6 w-6 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-800 dark:text-purple-200 text-xs font-bold mr-2">AS</div>
+                                            <span class="text-sm text-text-muted-light dark:text-text-muted-dark">Alice Smith</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800">Minor Finding</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors" title="View Details">
+                                                <span class="material-icons text-[20px]">visibility</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Edit">
+                                                <span class="material-icons text-[20px]">edit</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-gray-900 dark:hover:text-gray-100 transition-colors" title="Download Report">
+                                                <span class="material-icons text-[20px]">download</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background-light dark:hover:bg-background-dark/30 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">IA-2023-039</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Warehouse & Logistics</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Oct 12, 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-6 w-6 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-800 dark:text-blue-200 text-xs font-bold mr-2">JD</div>
+                                            <span class="text-sm text-text-muted-light dark:text-text-muted-dark">John Doe</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border border-red-200 dark:border-red-800">Major Finding</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors" title="View Details">
+                                                <span class="material-icons text-[20px]">visibility</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Edit">
+                                                <span class="material-icons text-[20px]">edit</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-gray-900 dark:hover:text-gray-100 transition-colors" title="Download Report">
+                                                <span class="material-icons text-[20px]">download</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background-light dark:hover:bg-background-dark/30 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">IA-2023-042</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Human Resources</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Oct 26, 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-6 w-6 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center text-green-800 dark:text-green-200 text-xs font-bold mr-2">RW</div>
+                                            <span class="text-sm text-text-muted-light dark:text-text-muted-dark">Robert Wong</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800">On Going</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors" title="View Details">
+                                                <span class="material-icons text-[20px]">visibility</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Edit">
+                                                <span class="material-icons text-[20px]">edit</span>
+                                            </button>
+                                            <button class="text-border-light dark:text-border-dark cursor-not-allowed" disabled title="Report not yet available">
+                                                <span class="material-icons text-[20px]">download</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background-light dark:hover:bg-background-dark/30 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">IA-2023-038</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Finance & Purchasing</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-muted-light dark:text-text-muted-dark">Sep 28, 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-6 w-6 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-800 dark:text-purple-200 text-xs font-bold mr-2">AS</div>
+                                            <span class="text-sm text-text-muted-light dark:text-text-muted-dark">Alice Smith</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Conform</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors" title="View Details">
+                                                <span class="material-icons text-[20px]">visibility</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Edit">
+                                                <span class="material-icons text-[20px]">edit</span>
+                                            </button>
+                                            <button class="text-text-muted-light dark:text-text-muted-dark hover:text-gray-900 dark:hover:text-gray-100 transition-colors" title="Download Report">
+                                                <span class="material-icons text-[20px]">download</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-surface-light dark:bg-surface-dark px-4 py-3 border-t border-border-light dark:border-border-dark flex items-center justify-between sm:px-6">
+                        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm text-text-muted-light dark:text-text-muted-dark">
+                                    Showing <span class="font-medium text-text-light dark:text-text-dark">1</span> to <span class="font-medium text-text-light dark:text-text-dark">5</span> of <span class="font-medium text-text-light dark:text-text-dark">42</span> results
+                                </p>
+                            </div>
+                            <div>
+                                <nav aria-label="Pagination" class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                                    <a class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-sm font-medium text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">
+                                        <span class="sr-only">Previous</span>
+                                        <span class="material-icons text-[20px]">chevron_left</span>
+                                    </a>
+                                    <a aria-current="page" class="z-10 bg-red-50 dark:bg-red-900/20 border-primary text-primary relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">1</a>
+                                    <a class="bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">2</a>
+                                    <a class="bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark hidden md:inline-flex relative items-center px-4 py-2 border text-sm font-medium" href="#">3</a>
+                                    <span class="relative inline-flex items-center px-4 py-2 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-sm font-medium text-text-muted-light dark:text-text-muted-dark">...</span>
+                                    <a class="bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">9</a>
+                                    <a class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-sm font-medium text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">
+                                        <span class="sr-only">Next</span>
+                                        <span class="material-icons text-[20px]">chevron_right</span>
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('bg-sidebar-hover', 'border-l-4', 'border-white');
+                link.classList.add('text-red-100', 'hover:text-white', 'hover:bg-sidebar-hover');
+            });
+
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+
+            // Update breadcrumb
+            let breadcrumbText = pageName.charAt(0).toUpperCase() + pageName.slice(1);
+            document.getElementById('breadcrumb').textContent = breadcrumbText;
+
+            // Add active class to clicked nav link
+            event.currentTarget.classList.remove('text-red-100');
+            event.currentTarget.classList.add('bg-sidebar-hover', 'border-l-4', 'border-white', 'text-white');
+        }
+
+        // Initialize Finding Summary Donut Chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('findingSummaryChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Major Non-Conformity', 'Minor Non-Conformity', 'Observation'],
+                        datasets: [{
+                            data: [12, 15, 7],
+                            backgroundColor: [
+                                '#D32F2F',  // Red for Major
+                                '#FFC107',  // Yellow for Minor
+                                '#9CA3AF'   // Gray for Observation
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleColor: '#fff',
+                                bodyColor: '#fff',
+                                displayColors: true,
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.parsed + ' (' + Math.round((context.parsed / 34) * 100) + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

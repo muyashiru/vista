@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VISTA Main Dashboard Redesign</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#DC2626", // Red-600
+                        "background-light": "#F3F4F6", // Gray-100
+                        "background-dark": "#111827", // Gray-900
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen flex">
+<aside class="w-64 bg-primary text-white flex-shrink-0 flex flex-col h-screen sticky top-0">
+<div class="p-6 flex items-center justify-center border-b border-red-700">
+<span class="text-2xl font-bold tracking-wider">VISTA</span>
+</div>
+<nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 bg-red-700 rounded-lg text-white" href="#">
+<span class="material-icons">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-red-700 rounded-lg transition-colors" href="#">
+<span class="material-icons">folder</span>
+<span class="font-medium">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-red-700 rounded-lg transition-colors" href="#">
+<span class="material-icons">assignment</span>
+<span class="font-medium">Audit</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-red-700 rounded-lg transition-colors" href="#">
+<span class="material-icons">people</span>
+<span class="font-medium">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-red-700 rounded-lg transition-colors" href="#">
+<span class="material-icons">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-red-700">
+<button class="flex items-center gap-3 w-full px-4 py-3 hover:bg-red-700 rounded-lg transition-colors">
+<span class="material-icons">logout</span>
+<span class="font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-h-screen overflow-hidden">
+<header class="bg-white dark:bg-gray-800 shadow-sm border-b dark:border-gray-700 h-16 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-icons text-gray-400">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Search VISTA..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
+<span class="material-icons">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l pl-6 dark:border-gray-700">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-600" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAn0Og-VqB8HOXeUHq9iRNavaQ4yWtxethS7UknnhAPjqebuWVz2WSdPeuYeDEK_Hxsz3133FbLR8ZhR6jOChyZ0364GOOB5xCE5KBjAue567VG1YRRsZkEO7YikxCM0riO0eqI-UsKlZe7RdF6BGvuXpwCoi8umDI5hLmgfei9JZ3qz-a4rMe-PmM62AdmoVbHg9CbJek49Xhjo-Mj1iNEAfJbiyCH66X6K_j-pZD5FUeUmbfUkAuspt82W8et74ARmntDwS2Oqs"/>
+<div class="text-sm font-medium">
+                        Admin User
+                    </div>
+<span class="material-icons text-gray-400">expand_more</span>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-2xl font-bold mb-1">Welcome back, Admin!</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Here's what's happening in VISTA today.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center gap-2">
+<span class="material-icons text-sm">download</span> Export Report
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors flex items-center gap-2">
+<span class="material-icons text-sm">add</span> New Document
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-icons">description</span>
+</div>
+<div>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Total Documents</p>
+<h3 class="text-2xl font-bold mt-1">1,284</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-icons">fact_check</span>
+</div>
+<div>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Active Audits</p>
+<h3 class="text-2xl font-bold mt-1">12</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-icons">error_outline</span>
+</div>
+<div>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Open Findings</p>
+<h3 class="text-2xl font-bold mt-1">34</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-icons">verified</span>
+</div>
+<div>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Compliance Score</p>
+<h3 class="text-2xl font-bold mt-1">92%</h3>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+<h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Compliance per Department</h3>
+<div class="h-64 flex items-end gap-4">
+<div class="flex-1 flex flex-col justify-end gap-2 group">
+<div class="w-full bg-red-100 dark:bg-red-900/30 rounded-t-sm h-full flex flex-col justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[85%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-center text-gray-500">HR</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-2 group">
+<div class="w-full bg-red-100 dark:bg-red-900/30 rounded-t-sm h-full flex flex-col justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[92%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-center text-gray-500">IT</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-2 group">
+<div class="w-full bg-red-100 dark:bg-red-900/30 rounded-t-sm h-full flex flex-col justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[78%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-center text-gray-500">Finance</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-2 group">
+<div class="w-full bg-red-100 dark:bg-red-900/30 rounded-t-sm h-full flex flex-col justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[95%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-center text-gray-500">Ops</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-2 group">
+<div class="w-full bg-red-100 dark:bg-red-900/30 rounded-t-sm h-full flex flex-col justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[88%] group-hover:opacity-80 transition-opacity"></div>
+</div>
+<span class="text-xs text-center text-gray-500">Sales</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+<h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Recent Documents</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+<th class="pb-3 font-medium">Document Name</th>
+<th class="pb-3 font-medium">Department</th>
+<th class="pb-3 font-medium">Status</th>
+<th class="pb-3 font-medium">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y dark:divide-gray-700">
+<tr>
+<td class="py-4 font-medium">Q3 Quality Policy Update</td>
+<td class="py-4 text-gray-500">Management</td>
+<td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 rounded-full">Approved</span></td>
+<td class="py-4 text-gray-500">Oct 24, 2023</td>
+</tr>
+<tr>
+<td class="py-4 font-medium">Safety Guidelines 2024</td>
+<td class="py-4 text-gray-500">HR</td>
+<td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full">Pending Review</span></td>
+<td class="py-4 text-gray-500">Oct 22, 2023</td>
+</tr>
+<tr>
+<td class="py-4 font-medium">IT Security Protocol</td>
+<td class="py-4 text-gray-500">IT</td>
+<td class="py-4"><span class="px-2.5 py-1 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 rounded-full">Approved</span></td>
+<td class="py-4 text-gray-500">Oct 20, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+<h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Finding Summary</h3>
+<div class="flex items-center justify-center py-4">
+<div class="relative w-40 h-40 rounded-full border-8 border-gray-100 dark:border-gray-700 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-8 border-primary border-t-transparent border-r-transparent transform -rotate-45"></div>
+<div class="absolute inset-0 rounded-full border-8 border-red-400 border-b-transparent border-l-transparent transform rotate-12"></div>
+<div class="text-center">
+<span class="block text-3xl font-bold">34</span>
+<span class="text-xs text-gray-500">Total</span>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-gray-600 dark:text-gray-300">Major Non-Conformity</span>
+</div>
+<span class="font-medium">12</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-red-400"></span>
+<span class="text-gray-600 dark:text-gray-300">Minor Non-Conformity</span>
+</div>
+<span class="font-medium">15</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+<span class="text-gray-600 dark:text-gray-300">Observation</span>
+</div>
+<span class="font-medium">7</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+<h3 class="text-lg font-semibold mb-6 border-b dark:border-gray-700 pb-4">Recent Activities</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-icons text-sm">edit</span>
+</div>
+<div>
+<p class="text-sm font-medium">Document updated</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Sarah updated 'Quality Manual v2'</p>
+<p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-icons text-sm">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-medium">Audit Completed</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Internal Audit Q3 finalized.</p>
+<p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 text-primary flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-icons text-sm">warning</span>
+</div>
+<div>
+<p class="text-sm font-medium">New Finding Logged</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Finding #1042 reported in Production.</p>
+<p class="text-xs text-gray-400 mt-1">1 day ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-sm text-primary font-medium border border-primary rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                            View All Activities
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

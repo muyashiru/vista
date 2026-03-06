@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VISTA Document Management Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EF4444", // Red
+                        "background-light": "#F3F4F6", // Gray-100
+                        "background-dark": "#111827", // Gray-900
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200 min-h-screen flex">
+<aside class="w-64 bg-primary text-white flex-shrink-0 hidden md:flex flex-col shadow-lg">
+<div class="p-6 flex items-center justify-center border-b border-red-500">
+<span class="material-icons text-3xl mr-2">view_in_ar</span>
+<h1 class="text-2xl font-bold tracking-wider">VISTA</h1>
+</div>
+<nav class="flex-1 py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center px-6 py-3 hover:bg-red-600 transition-colors" href="#">
+<span class="material-icons mr-3">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 bg-red-600 border-l-4 border-white transition-colors" href="#">
+<span class="material-icons mr-3">description</span>
+                        Documents
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 hover:bg-red-600 transition-colors" href="#">
+<span class="material-icons mr-3">assignment</span>
+                        Tasks
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 hover:bg-red-600 transition-colors" href="#">
+<span class="material-icons mr-3">group</span>
+                        Users
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 hover:bg-red-600 transition-colors" href="#">
+<span class="material-icons mr-3">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</nav>
+<div class="p-6 border-t border-red-500 text-sm opacity-80 text-center">
+            PT Chitose Indonesia
+        </div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<header class="bg-white dark:bg-gray-800 shadow-sm flex items-center justify-between px-6 py-4 flex-shrink-0">
+<div class="flex items-center">
+<button class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none mr-4">
+<span class="material-icons">menu</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-icons text-gray-400">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64 text-sm transition-shadow" placeholder="Search documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 relative">
+<span class="material-icons">notifications</span>
+<span class="absolute top-0 right-0 h-2 w-2 bg-primary rounded-full"></span>
+</button>
+<div class="flex items-center space-x-2">
+<img alt="User Avatar" class="h-8 w-8 rounded-full border-2 border-white dark:border-gray-700 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv9Sc3BkdqnGP6ycBDTHER94oXoez3YgTbQ9CybTQFAbF7x2cDQsluIsodnhNvT-eOO6wyhzfJEN-9PfJhM_8IisZPAfMI6N0eexcAZnKbUCQFZHXfujIN4N8OOpl9WZ_0Hed0aRgptrsXYvgINAsNU-cpoD_qU3tfqujkSsgzeBete9hNG-RwHXcDsor4E2UFcT71_h5Cn1CYp3Nuk1ZHZgYCtlljGinWUA9Y8tf5wSJU1vdr2AcsEiFvwywdaOIv1jpUMgptzFo"/>
+<span class="text-sm font-medium hidden sm:block">Admin User</span>
+<span class="material-icons text-gray-400 text-sm hidden sm:block">expand_more</span>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-auto p-6">
+<div class="max-w-7xl mx-auto space-y-8">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+<div>
+<nav class="flex text-sm text-gray-500 dark:text-gray-400 mb-2">
+<ol class="flex items-center space-x-2">
+<li><a class="hover:text-primary transition-colors" href="#">Home</a></li>
+<li><span class="material-icons text-sm">chevron_right</span></li>
+<li class="text-gray-900 dark:text-gray-100 font-medium">Documents</li>
+</ol>
+</nav>
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white">Document Management</h2>
+</div>
+<button class="bg-primary hover:bg-red-600 text-white px-4 py-2 rounded-md font-medium shadow-sm transition-colors flex items-center self-start sm:self-auto">
+<span class="material-icons mr-2 text-sm">add</span>
+                        Request Document
+                    </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">business_center</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">142</span>
+</div>
+<h3 class="text-lg font-bold">Bisnis Proses</h3>
+<p class="text-sm opacity-80 mt-1">Core business processes</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">business_center</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">verified</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">89</span>
+</div>
+<h3 class="text-lg font-bold">Prosedur Mutu</h3>
+<p class="text-sm opacity-80 mt-1">Quality procedures</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">verified</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">health_and_safety</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">56</span>
+</div>
+<h3 class="text-lg font-bold">Prosedur K3</h3>
+<p class="text-sm opacity-80 mt-1">Safety protocols</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">health_and_safety</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-orange-400 to-amber-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">workspace_premium</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">24</span>
+</div>
+<h3 class="text-lg font-bold">Sertifikat</h3>
+<p class="text-sm opacity-80 mt-1">Official certifications</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">workspace_premium</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-red-500 to-orange-500 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">fact_check</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">312</span>
+</div>
+<h3 class="text-lg font-bold">Formulir Mutu</h3>
+<p class="text-sm opacity-80 mt-1">Quality forms</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">fact_check</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-fuchsia-500 to-purple-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">assignment_turned_in</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">187</span>
+</div>
+<h3 class="text-lg font-bold">Formulir K3</h3>
+<p class="text-sm opacity-80 mt-1">Safety forms</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">assignment_turned_in</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-rose-400 to-red-600 rounded-xl p-6 text-white shadow-md hover:shadow-lg transition-shadow cursor-pointer relative overflow-hidden group sm:col-span-2 lg:col-span-1 xl:col-span-2">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-icons text-4xl opacity-80 group-hover:opacity-100 transition-opacity">engineering</span>
+<span class="bg-white/20 px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">45</span>
+</div>
+<h3 class="text-lg font-bold">ISO Teknis</h3>
+<p class="text-sm opacity-80 mt-1">Technical ISO standards</p>
+</div>
+<div class="absolute -right-6 -bottom-6 opacity-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons" style="font-size: 8rem;">engineering</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+<div class="p-6 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between space-y-4 sm:space-y-0">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center">
+<span class="material-icons text-gray-400 mr-2">history</span>
+                            Recent Documents
+                        </h3>
+<div class="flex items-center space-x-2">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-icons text-gray-400 text-sm">filter_list</span>
+</span>
+<select class="pl-9 pr-8 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+<option>All Categories</option>
+<option>Bisnis Proses</option>
+<option>Prosedur Mutu</option>
+</select>
+</div>
+<button class="p-1.5 border border-gray-300 dark:border-gray-600 rounded-md text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-icons text-sm">more_vert</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+<th class="px-6 py-3 font-medium">Document Title</th>
+<th class="px-6 py-3 font-medium">Category</th>
+<th class="px-6 py-3 font-medium">Version</th>
+<th class="px-6 py-3 font-medium">Date Modified</th>
+<th class="px-6 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+<span class="material-icons text-blue-500 mr-2 text-lg">description</span>
+                                        SOP-HR-001 Onboarding Process
+                                    </td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
+                                            Bisnis Proses
+                                        </span>
+</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">v2.1</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 24, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+<button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+<span class="material-icons text-rose-500 mr-2 text-lg">verified</span>
+                                        QA-MANUAL-2023
+                                    </td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300">
+                                            Prosedur Mutu
+                                        </span>
+</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">v1.0</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 22, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+<button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+<span class="material-icons text-cyan-500 mr-2 text-lg">health_and_safety</span>
+                                        HSE-INCIDENT-REPORT-FORM
+                                    </td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                            Prosedur K3
+                                        </span>
+</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">v3.4</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Oct 15, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+<button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100 flex items-center">
+<span class="material-icons text-amber-500 mr-2 text-lg">workspace_premium</span>
+                                        ISO-9001-2015-CERTIFICATE
+                                    </td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300">
+                                            Sertifikat
+                                        </span>
+</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">v1.0</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Sep 30, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors"><span class="material-icons text-sm">visibility</span></button>
+<button class="text-gray-400 hover:text-primary transition-colors ml-2"><span class="material-icons text-sm">download</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/30 text-center">
+<a class="text-sm font-medium text-primary hover:text-red-700 transition-colors" href="#">View all documents →</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>
